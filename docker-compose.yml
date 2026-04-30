@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # --- もともとあったAPIの設定 ---
+  api:
+    build: .
+    ports:
+      - "4000:4000"
+      - "9229:9229"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - LOG_LEVEL=debug
+
+  # --- 今回追加したDB(データベース)の設定 ---
+  db:
+    image: postgres:15-alpine
+    container_name: kakeibo-db
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: kakeibo_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
